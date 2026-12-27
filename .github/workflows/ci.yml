@@ -17,7 +17,7 @@ jobs:
     runs-on: [self-hosted, skillmd-ci]
     env:
       # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
-      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+      AGENT_TOOLSDIRECTORY: /Users/panda-fnl/actions-runner-skillmd-ci/_work/_tool
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +34,7 @@ jobs:
     runs-on: [self-hosted, skillmd-ci]
     env:
       # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
-      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+      AGENT_TOOLSDIRECTORY: /Users/panda-fnl/actions-runner-skillmd-ci/_work/_tool
     strategy:
       fail-fast: false
       matrix:
@@ -70,7 +70,7 @@ jobs:
     runs-on: [self-hosted, skillmd-ci]
     env:
       # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
-      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+      AGENT_TOOLSDIRECTORY: /Users/panda-fnl/actions-runner-skillmd-ci/_work/_tool
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -135,7 +135,7 @@ jobs:
     runs-on: [self-hosted, skillmd-ci]
     env:
       # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
-      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+      AGENT_TOOLSDIRECTORY: /Users/panda-fnl/actions-runner-skillmd-ci/_work/_tool
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -165,7 +165,7 @@ jobs:
     runs-on: [self-hosted, skillmd-ci]
     env:
       # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
-      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+      AGENT_TOOLSDIRECTORY: /Users/panda-fnl/actions-runner-skillmd-ci/_work/_tool
     needs: [lint, test, smoke]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     steps:
