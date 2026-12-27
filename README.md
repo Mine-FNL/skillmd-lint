@@ -103,8 +103,8 @@ python -m pip install -e ".[dev]"
 ```
 
 > **Why no `pip install skillmd-lint`?** The PyPI project does not exist yet.
-> A [trusted-publishing workflow](.github/workflows/publish.yml) is wired up and
-> will publish on the next tagged release; until then the git URLs above are the
+> [`scripts/publish.sh`](scripts/publish.sh) builds and uploads it locally once a
+> PyPI token is set (`TWINE_PASSWORD`); until then the git URLs above are the
 > supported install path.
 
 ## Use
