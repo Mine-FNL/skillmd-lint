@@ -6,11 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Self-hosted macOS runner: setup-python writes the toolcache under
-# $AGENT_TOOLSDIRECTORY (defaults to a read-only /Users/runner path here).
-env:
-  AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
-
 # Cancel in-progress runs for the same branch on new pushes.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,6 +15,9 @@ jobs:
   lint:
     name: Lint (ruff)
     runs-on: [self-hosted, skillmd-ci]
+    env:
+      # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
+      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,6 +32,9 @@ jobs:
   test:
     name: Test + Coverage (Python ${{ matrix.python-version }})
     runs-on: [self-hosted, skillmd-ci]
+    env:
+      # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
+      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
     strategy:
       fail-fast: false
       matrix:
@@ -67,6 +68,9 @@ jobs:
   smoke:
     name: CLI smoke (real SKILL.md)
     runs-on: [self-hosted, skillmd-ci]
+    env:
+      # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
+      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -129,6 +133,9 @@ jobs:
   lsp-smoke:
     name: LSP server smoke (initialize + didOpen)
     runs-on: [self-hosted, skillmd-ci]
+    env:
+      # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
+      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -156,6 +163,9 @@ jobs:
   release:
     name: Verify release artifacts
     runs-on: [self-hosted, skillmd-ci]
+    env:
+      # setup-python writes its toolcache here; the /Users/runner default is read-only on this Mac
+      AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
     needs: [lint, test, smoke]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     steps:
