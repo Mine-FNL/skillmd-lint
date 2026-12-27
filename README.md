@@ -334,6 +334,7 @@ Verified on:
 
 - **[Mine-FNL/LLM-Skill-Factory-Tool](https://github.com/Mine-FNL/LLM-Skill-Factory-Tool)** — the authoring tool that produces SKILL.md files. Use it to author + validate + measure skill lift.
 - **[Mine-FNL/skillmd-lint-action](https://github.com/Mine-FNL/skillmd-lint-action)** — the official composite GitHub Action wrapping this CLI.
+- **[Mine-FNL/skillmd-lint-vscode](https://github.com/Mine-FNL/skillmd-lint-vscode)** — the VS Code extension: live diagnostics on SKILL.md open/save, status-bar tally and quick fixes.
 - **[agentskills.io](https://agentskills.io)** — the open SKILL.md spec.
 
 ## License
