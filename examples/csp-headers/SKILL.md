@@ -17,7 +17,7 @@ tags:
   - http
   - xss
 version: 1.0.0
-version_notes: Gallery reference for nonce-based and strict-dynamic CSP policies.
+version_notes: 1.0.0 — Gallery reference for nonce-based and strict-dynamic CSP policies.
 token_budget: 1500
 ---
 

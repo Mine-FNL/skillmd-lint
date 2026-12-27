@@ -10,7 +10,7 @@ submit a high-quality pull request.
 git clone https://github.com/Mine-FNL/skillmd-lint.git
 cd skillmd-lint
 python -m pip install -e ".[dev]"
-pytest            # runs the 139 tests with coverage
+pytest            # runs the 324 tests with coverage
 ruff check .      # lints
 ruff format --check .   # formatting check
 ```

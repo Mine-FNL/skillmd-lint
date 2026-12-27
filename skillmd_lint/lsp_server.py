@@ -3,7 +3,7 @@
 This is an optional module — it requires ``pygls``, which is not a
 runtime dependency of skillmd-lint. Install with::
 
-    pip install skillmd-lint[lsp]
+    pip install "skillmd-lint[lsp] @ git+https://github.com/Mine-FNL/skillmd-lint.git"
 
 The server speaks Language Server Protocol 3.17 over stdin/stdout
 and surfaces skillmd-lint findings as LSP diagnostics. It maps

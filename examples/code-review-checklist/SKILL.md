@@ -15,7 +15,7 @@ tags:
   - review
   - checklist
 version: 1.0.0
-version_notes: Gallery workflow skill covering correctness, tests, and ops hygiene.
+version_notes: 1.0.0 — Gallery workflow skill covering correctness, tests, and ops hygiene.
 token_budget: 1400
 ---
 

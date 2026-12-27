@@ -1,0 +1,56 @@
+name: Publish to PyPI
+
+# Trusted publishing (OIDC) — no API token is stored in secrets.
+#
+# This workflow only runs on `v*` tags. It will fail until the PyPI side is
+# configured once, by the maintainer:
+#
+#   1. Create the `skillmd-lint` project on PyPI (or claim the name).
+#   2. PyPI → Account → Publishing → add a trusted publisher with:
+#        Owner:      Mine-FNL
+#        Repository: skillmd-lint
+#        Workflow:   publish.yml
+#        Environment: pypi
+#   3. Create a GitHub environment named `pypi` (Settings → Environments).
+#
+# Until then, installs use the git URLs documented in README.md.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build sdist + wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip build
+      - run: python -m build --sdist --wheel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/skillmd-lint
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -3,6 +3,61 @@
 All notable changes to `skillmd-lint` are recorded here. Dates are
 ISO-8601 (YYYY-MM-DD).
 
+## [1.5.0] — 2026-12-27
+
+### Fixed
+
+- **`--strict` double-counted errors in the human summary.** A promoted
+  warning was counted once in the tally and then counted a second time
+  by a leftover `errors += 1`, so a file with one warning reported
+  `2 error(s)` while printing a single finding. `--format json` was
+  always correct. Regression test added in `tests/test_cli.py`.
+- **The LSP unit tests failed on a checkout without the `[lsp]` extra.**
+  `tests/test_lsp_smoke.py` already skipped when `pygls` was missing,
+  but `test_make_server_constructs` and
+  `test_make_server_can_be_constructed_without_crashing` raised
+  `ModuleNotFoundError: No module named 'lsprotocol'`. Both now skip
+  with the same contract, so `pytest` is green after a plain
+  `pip install -e .`.
+- **The pre-commit hook could not install.** `.pre-commit-hooks.yaml`
+  declared `additional_dependencies: ["skillmd-lint==1.1.0"]`, a PyPI
+  release that does not exist, so every hook install failed with a 404.
+  The pin is removed — pre-commit installs this repo itself and the
+  `skillmd-lint` console script comes from it.
+- **All 15 gallery skills failed `--strict`.** Every `version_notes`
+  omitted its own version, tripping W020 (a v1.4.0 rule), so
+  `examples/run_lint.sh` exited 1 and the README's "zero findings"
+  claim was false. Each note now names its version; the gallery is
+  15/15 clean under `--strict --schema`.
+
+### Changed
+
+- **Every install command in the docs now works.** `pip install
+  skillmd-lint`, `uv tool install skillmd-lint`, `pipx install
+  skillmd-lint`, and `pip install skillmd-lint==1.2.0` all pointed at a
+  PyPI project that returns 404. They are replaced with verified git
+  URLs (pipx / uv / pip, pinned and `[lsp]` variants).
+- **README numbers match the code**: 34 rules (11 errors + 23
+  warnings, was "22 rules"), 324 tests (was 139), version 1.4.0 (badge
+  said 1.2.0), and a 15-skill gallery (was 10). The rule tables now
+  list E011 and W014–W023.
+- **Cross-platform claim narrowed to what is actually verified** —
+  Ubuntu on Python 3.10–3.13 in CI, plus macOS on Python 3.14 locally.
+  The Windows line claimed GitHub Actions coverage the CI matrix does
+  not provide.
+
+### Added
+
+- **Demo block with real captured output** and a star call-to-action at
+  the top of the README.
+- **`docs/` GitHub Pages landing page** plus
+  `.github/workflows/pages.yml` to deploy it.
+- **`.github/workflows/publish.yml`** — PyPI trusted publishing (OIDC)
+  on `v*` tags. Inert until the PyPI project and the `pypi` environment
+  are configured; see the comments in the workflow.
+- **`examples/README.md` indexes all 15 skills** (5 were missing) and
+  the "adding a new skill" list no longer skips step 5.
+
 ## [1.4.1] — 2026-09-20
 
 ### Fixed

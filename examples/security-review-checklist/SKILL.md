@@ -17,7 +17,7 @@ tags:
   - secrets
   - auth
 version: 1.0.0
-version_notes: Gallery security-review workflow. STRIDE-driven checklist with concrete fail conditions.
+version_notes: 1.0.0 — Gallery security-review workflow. STRIDE-driven checklist with concrete fail conditions.
 token_budget: 1600
 ---
 

@@ -17,7 +17,7 @@ tags:
   - type-safety
   - tsconfig
 version: 1.0.0
-version_notes: Gallery reference for the staged `allowJs` → `strict` rollout.
+version_notes: 1.0.0 — Gallery reference for the staged `allowJs` → `strict` rollout.
 token_budget: 1800
 ---
 

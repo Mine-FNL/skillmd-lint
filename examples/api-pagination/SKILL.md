@@ -15,7 +15,7 @@ tags:
   - http
   - backend
 version: 1.0.0
-version_notes: Initial gallery entry covering offset, cursor, and keyset pagination.
+version_notes: 1.0.0 — Initial gallery entry covering offset, cursor, and keyset pagination.
 token_budget: 1500
 ---
 

@@ -119,7 +119,9 @@ def test_cli_version():
     r = _run("--version")
     assert r.returncode == 0
     assert "skillmd-lint" in r.stdout
-    assert "1.4.0" in r.stdout
+    from skillmd_lint import __version__
+
+    assert __version__ in r.stdout
 
 
 def test_cli_quiet(tmp_path: Path):
@@ -219,6 +221,17 @@ class TestFormatHuman:
         # No when-to-use section → W005. Strict should re-tag as error.
         out = _format_human([r], strict=True)
         assert "error" in out
+
+    def test_strict_summary_counts_each_finding_once(self):
+        """Regression: the strict summary must not double-count promoted warnings."""
+        r = lint_text(
+            "---\nname: my-skill\ndescription: Use when X. Don't use for Y.\n---\n# body\n"
+            + "line\n" * 25
+        )
+        out = _format_human([r], strict=True)
+        printed = sum(1 for line in out.splitlines() if line.startswith("  ✗ error"))
+        assert printed > 0
+        assert out.strip().splitlines()[-1] == f"✗ {printed} error(s), 0 warning(s)"
 
 
 class TestFormatGithub:

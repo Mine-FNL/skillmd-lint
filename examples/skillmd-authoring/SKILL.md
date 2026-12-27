@@ -17,7 +17,7 @@ tags:
   - documentation
   - agentskills
 version: 1.0.0
-version_notes: Meta-skill that links the rules in skillmd-lint to authoring practice.
+version_notes: 1.0.0 — Meta-skill that links the rules in skillmd-lint to authoring practice.
 token_budget: 1700
 ---
 

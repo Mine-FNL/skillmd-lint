@@ -5,7 +5,7 @@ Every rule `skillmd-lint` checks, with rationale and a minimal example.
 > Tip: `skillmd-lint --list-rules` prints the same table at the terminal, and
 > `RULE_INDEX` in `skillmd_lint.rules` exposes it programmatically.
 
-## Errors (`E001`–`E010`)
+## Errors (`E001`–`E011`)
 
 ### `E001` — SKILL.md file not found
 
@@ -87,7 +87,15 @@ Every rule `skillmd-lint` checks, with rationale and a minimal example.
 | Why     | Duplicates inflate the routing index for no benefit and confuse downstream filters |
 | Action  | De-duplicate; each tag should appear once |
 
-## Warnings (`W001`–`W013`)
+### `E011` — `version` is not a string
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `version` is present but YAML parsed it as a number (or any other non-string), e.g. `version: 1.0` |
+| Why     | Semver is text-shaped — `1.2.3-rc.1` can't be expressed as a number, and a coerced float sorts wrong and breaks semver-aware tooling |
+| Action  | Quote it: `version: "1.0.0"`           |
+
+## Warnings (`W001`–`W023`)
 
 ### `W001` — Description missing a positive trigger phrase
 
@@ -192,6 +200,86 @@ Every rule `skillmd-lint` checks, with rationale and a minimal example.
 | When    | A tag contains uppercase letters, underscores, spaces, or other non-kebab characters |
 | Why     | Routing filters and tag clouds expect a stable token form |
 | Action  | Rename to lowercase kebab-case (`my-tag`, not `My_Tag`) |
+
+### `W014` — Frontmatter uses tab indentation
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | Any line inside the frontmatter block contains a tab (file mode only — in-text linting can't see the raw bytes) |
+| Why     | YAML forbids tabs for indentation; editors silently convert them and a stricter parser downstream rejects the file |
+| Action  | Replace tabs with spaces               |
+
+### `W015` — Description contains placeholder text
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `description` contains `todo`, `fixme`, `xxx`, `lorem`, `placeholder`, `tbd`, or `fill in` (case-insensitive) |
+| Why     | Placeholder prose means the skill shipped before the trigger text was written — the agent matches on nothing |
+| Action  | Replace it with the real trigger sentence |
+
+### `W016` — Body contains raw HTML tags
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | The body contains `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<br>`, `<hr>`, `<div>`, `<span>`, or `<p>` outside fenced code blocks |
+| Why     | SKILL.md is rendered as Markdown; raw HTML renders unpredictably across runtimes |
+| Action  | Use the Markdown equivalent (`**bold**`, `*italic*`) |
+
+### `W017` — `name` has a leading or trailing hyphen
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `name` starts or ends with `-`         |
+| Why     | Kebab-case identifiers must not have dangling separators; they break slug parsing and CLI targeting |
+| Action  | Drop the hyphen (`-my-skill-` → `my-skill`) |
+
+### `W018` — Description starts with a redundant prefix
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `description` starts with `this skill `, `this is a skill `, `this is an `, or `the skill ` |
+| Why     | The agent already knows it is reading a skill; the prefix wastes the trigger slot |
+| Action  | Lead with the trigger (`Use when …`)   |
+
+### `W019` — `tags` count is outside the 1–10 range
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `tags` is an empty list, or has more than 10 entries |
+| Why     | Zero tags makes the skill undiscoverable by topic; more than 10 usually means the author is hedging and the scope is unclear |
+| Action  | Keep 1–10 tags, ideally the 5 most relevant |
+
+### `W020` — `version_notes` doesn't reference the current version
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `version` and `version_notes` are both strings and `version_notes` does not contain the version string |
+| Why     | Catches the stale-changelog case where `version` was bumped but the note wasn't |
+| Action  | Name the version in the note (`1.0.0 — initial release`) |
+
+### `W021` — `base_skill` references an unknown skill
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `base_skill` is set but no sibling `skills/<name>/SKILL.md` (or nearby folder of that name) exists — folder mode only |
+| Why     | Flags typos and references to skills that were renamed or removed |
+| Action  | Fix the name or add the referenced skill |
+
+### `W022` — `## Examples` lacks concrete input/output
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | A `## Examples` section exists but is empty, or holds prose with no code fence, inline code, indented block, `user:` prompt, or quoted line |
+| Why     | An examples section with no concrete input/output isn't actionable for the agent |
+| Action  | Add a fenced block, an inline-code command, or a `user:` → skill dialog |
+
+### `W023` — Frontmatter contains Unicode bidi or zero-width characters
+
+| Field   | Value                                  |
+|---------|----------------------------------------|
+| When    | `name`, `description`, or `tags` contains a bidi control (U+202A–U+202E, U+2066–U+2069) or an invisible character (U+200B, U+200C, U+FEFF) |
+| Why     | These can make rendered text say one thing while the bytes mean another — a supply-chain spoofing vector for skill descriptions |
+| Action  | Strip the characters. The body is exempt: emoji sequences legitimately need zero-width joiners |
 
 ## JSON Schema
 

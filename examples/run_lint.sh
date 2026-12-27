@@ -8,7 +8,7 @@
 #
 # Requirements:
 #   - skillmd-lint installed (`pip install -e .` from the repo root, or
-#     `pip install skillmd-lint` for a published release).
+#     `pipx install git+https://github.com/Mine-FNL/skillmd-lint.git`).
 #   - python3 on PATH (the project requires Python >= 3.10).
 #   - bash >= 4 (uses `nullglob`).
 #

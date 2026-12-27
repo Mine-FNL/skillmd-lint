@@ -17,7 +17,7 @@ tags:
   - regression
   - vcs
 version: 1.0.0
-version_notes: Gallery workflow skill covering manual and scripted git bisect.
+version_notes: 1.0.0 — Gallery workflow skill covering manual and scripted git bisect.
 token_budget: 1300
 ---
 
