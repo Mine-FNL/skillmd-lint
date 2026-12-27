@@ -2,6 +2,20 @@
 
 from __future__ import annotations
 
+import pytest
+
+
+def _require_lsp_runtime() -> None:
+    """Skip unless the optional LSP dependencies are installed.
+
+    ``make_server()`` imports ``pygls`` and ``lsprotocol`` lazily, so a
+    checkout that only ran ``pip install -e .`` has neither. Skip rather
+    than fail — same contract as ``tests/test_lsp_smoke.py``. CI installs
+    the ``[lsp]`` extra, so the tests still run there.
+    """
+    pytest.importorskip("pygls", reason="pygls not installed (run `pip install -e .[lsp]`)")
+    pytest.importorskip("lsprotocol", reason="lsprotocol not installed (ships with pygls)")
+
 
 def test_findings_to_diagnostics_empty():
     from skillmd_lint.lsp_server import findings_to_diagnostics
@@ -56,6 +70,7 @@ def test_run_lint_uses_python_api():
 
 def test_make_server_constructs():
     """make_server returns a LanguageServer instance."""
+    _require_lsp_runtime()
     from skillmd_lint.lsp_server import make_server
 
     server = make_server()
@@ -65,6 +80,7 @@ def test_make_server_constructs():
 
 def test_make_server_can_be_constructed_without_crashing():
     """The pygls import + handler registration should not raise."""
+    _require_lsp_runtime()
     from skillmd_lint.lsp_server import make_server
 
     # Construct twice — exercises any import-side-effect init

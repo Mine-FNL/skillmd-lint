@@ -24,7 +24,6 @@ _HUMAN_GLYPHS = {
 
 def _format_human(results: list[LintResult], strict: bool) -> str:
     lines: list[str] = []
-    any_blocking_warning = False
     for r in results:
         if not r.findings and r.looks_like_skill:
             lines.append(f"  ✓ {r.path}: ok")
@@ -34,7 +33,6 @@ def _format_human(results: list[LintResult], strict: bool) -> str:
             if f.severity == LintSeverity.WARNING and strict:
                 # Treat as error for display.
                 lines.append(f"  ✗ error   : {f.message}  [{f.code}]")
-                any_blocking_warning = True
             else:
                 lines.append(f"  {_HUMAN_GLYPHS[f.severity]:<11}: {f.message}  [{f.code}]")
     errors = sum(
@@ -46,8 +44,6 @@ def _format_human(results: list[LintResult], strict: bool) -> str:
     warnings = sum(
         1 for r in results for f in r.findings if f.severity == LintSeverity.WARNING and not strict
     )
-    if any_blocking_warning:
-        errors += 1  # already counted above
     if errors == 0 and warnings == 0:
         lines.append("")
         lines.append(f"✓ all {len(results)} file(s) passed")

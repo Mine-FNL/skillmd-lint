@@ -16,7 +16,7 @@ tags:
   - code-quality
   - ide
 version: 1.0.0
-version_notes: Gallery workflow skill covering IDE-assisted renames and verification.
+version_notes: 1.0.0 — Gallery workflow skill covering IDE-assisted renames and verification.
 token_budget: 1300
 ---
 

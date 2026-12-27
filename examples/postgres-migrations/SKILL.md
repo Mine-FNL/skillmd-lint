@@ -17,7 +17,7 @@ tags:
   - database
   - schema
 version: 1.0.0
-version_notes: Reference playbook for expand-and-contract migrations on PG ≥ 12.
+version_notes: 1.0.0 — Reference playbook for expand-and-contract migrations on PG ≥ 12.
 token_budget: 1700
 ---
 

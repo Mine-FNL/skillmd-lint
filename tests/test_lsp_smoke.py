@@ -7,7 +7,7 @@ in :mod:`test_lsp_server` cannot detect — most notably, a venv where
 ``pygls`` is missing would make the server crash on first message.
 
 The test is skipped automatically when ``pygls`` is not installed in
-the current environment (e.g. when ``pip install skillmd-lint[lsp]``
+the current environment (e.g. when ``pip install -e ".[lsp]"``
 has not been run). CI installs ``.[dev]`` + ``.[lsp]`` so the test
 runs by default; if you forget the ``[lsp]`` extra, this test is
 the canary that fails first.
@@ -23,9 +23,7 @@ import time
 import pytest
 
 # pygls is the LSP runtime; not a hard dep of skillmd-lint itself.
-pygls = pytest.importorskip(
-    "pygls", reason="pygls not installed (run `pip install skillmd-lint[lsp]`)"
-)
+pygls = pytest.importorskip("pygls", reason="pygls not installed (run: pip install -e '.[lsp]')")
 
 INITIALIZE_REQUEST = {
     "jsonrpc": "2.0",

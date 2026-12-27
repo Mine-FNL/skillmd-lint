@@ -16,7 +16,7 @@ tags:
   - linux
   - kernel
 version: 1.0.0
-version_notes: Gallery reference for kernel-module WireGuard on Linux ≥ 5.6.
+version_notes: 1.0.0 — Gallery reference for kernel-module WireGuard on Linux ≥ 5.6.
 token_budget: 1500
 ---
 

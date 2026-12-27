@@ -18,7 +18,7 @@ tags:
   - query-tuning
   - explain
 version: 1.0.0
-version_notes: Gallery performance skill. Drives a four-step diagnose-then-fix loop with explicit anti-patterns.
+version_notes: 1.0.0 — Gallery performance skill. Drives a four-step diagnose-then-fix loop with explicit anti-patterns.
 token_budget: 1500
 ---
 

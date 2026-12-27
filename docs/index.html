@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skillmd-lint — lint and validate SKILL.md files</title>
+<meta name="description" content="Lint and validate SKILL.md files against the open SKILL.md spec. CI-friendly, offline, no API key, schema-validated.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --fg: #e6edf3;
+    --muted: #9198a1; --accent: #7ee787; --warn: #e3b341; --err: #ff7b72; --link: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { text-align: center; padding: 64px 0 36px; }
+  h1 { font-size: 44px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .tag { color: var(--muted); font-size: 19px; margin: 0 auto 24px; max-width: 640px; }
+  .badges img { margin: 0 3px 6px; }
+  .cta { margin: 28px 0 8px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--panel);
+  }
+  .btn.star { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  .btn:hover { filter: brightness(1.12); }
+  h2 { font-size: 24px; margin: 52px 0 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  p { color: #c9d1d9; }
+  a { color: var(--link); }
+  pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.55;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+  .install { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .install pre { flex: 1 1 420px; margin: 0; }
+  .copy {
+    background: var(--panel); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 0 16px; cursor: pointer; font-size: 14px; min-height: 46px;
+  }
+  .copy:hover { border-color: var(--accent); color: var(--accent); }
+  .note { color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); font-family: ui-monospace, Menlo, monospace; }
+  .card p { margin: 0; font-size: 14px; color: #c9d1d9; }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; margin: 8px 0 4px; }
+  .stat b { display: block; font-size: 30px; }
+  .stat span { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  footer { border-top: 1px solid var(--line); margin: 64px 0 0; padding: 28px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🩺 skillmd-lint</h1>
+  <p class="tag">Lint and validate <code>SKILL.md</code> files against the open SKILL.md spec.
+     CI-friendly. Offline. No API key. Schema-validated.</p>
+  <p class="badges">
+    <img alt="CI" src="https://github.com/Mine-FNL/skillmd-lint/actions/workflows/ci.yml/badge.svg">
+    <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10+-blue.svg">
+    <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
+    <img alt="version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-blueviolet.svg">
+    <img alt="coverage 100%" src="https://img.shields.io/badge/coverage-100%25-brightgreen.svg">
+  </p>
+  <div class="cta">
+    <a class="btn star" href="https://github.com/Mine-FNL/skillmd-lint">⭐ Star this repo</a>
+    <a class="btn" href="https://github.com/Mine-FNL/skillmd-lint#install">Install</a>
+    <a class="btn" href="https://github.com/Mine-FNL/skillmd-lint/blob/main/RULES.md">Rules</a>
+  </div>
+  <p class="note">Starring is the only signal that helps other SKILL.md authors find this tool.</p>
+</header>
+
+<h2>Install</h2>
+<p><code>skillmd-lint</code> is not on PyPI yet — install it straight from GitHub:</p>
+<div class="install">
+  <pre id="install-cmd"><code>pipx install git+https://github.com/Mine-FNL/skillmd-lint.git</code></pre>
+  <button class="copy" id="copy-btn" type="button">Copy</button>
+</div>
+<p class="note">Also works: <code>uv tool install git+https://github.com/Mine-FNL/skillmd-lint.git</code> ·
+<code>pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git"</code> ·
+pin a release with <code>@v1.4.0</code> · add the LSP server with
+<code>"skillmd-lint[lsp] @ git+…"</code>.</p>
+
+<h2>Demo</h2>
+<p>Real output on a deliberately broken skill — 3 errors, 6 warnings, exit code 1:</p>
+<pre><code>$ skillmd-lint /tmp/demo-skill
+/tmp/demo-skill/SKILL.md
+  ✗ error    : name 'My Skill!' must be lowercase kebab-case (letters, digits, single hyphens; no leading/trailing/double hyphens; no underscores or uppercase letters)  [E004]
+  ✗ error    : `description` is missing or empty  [E007]
+  ⚠ warning  : body has 3 lines; spec recommends at least 20  [W003]
+  ⚠ warning  : body has no concrete examples; skills with examples are significantly more reliable in practice  [W006]
+  ⚠ warning  : frontmatter key 'desription' looks like a typo; did you mean 'description'?  [W008]
+  ⚠ warning  : `version` '1.0' is not valid semver (expected e.g. '1.0.0' or '1.0.0-rc.1')  [W010]
+  ⚠ warning  : no '## Pitfalls to avoid' (or equivalent) section; documenting common mistakes sharply improves skill reliability  [W012]
+  ⚠ warning  : tag 'Linting' must be lowercase kebab-case (letters, digits, single hyphens; no underscores, spaces, or uppercase)  [W013]
+  ✗ error    : `version` must be a string with quotes around it (got float: 1.0)  [E011]
+
+✗ 3 error(s), 6 warning(s)</code></pre>
+<p>A clean skill exits 0:</p>
+<pre><code>$ skillmd-lint --strict --schema examples/api-pagination/
+  ✓ examples/api-pagination/SKILL.md: ok
+
+✓ all 1 file(s) passed</code></pre>
+
+<h2>What it catches</h2>
+<div class="grid">
+  <div class="card"><h3>E004 · name</h3><p>Uppercase, underscores, or XML in <code>name</code> — the spec requires lowercase kebab-case.</p></div>
+  <div class="card"><h3>E005 · reserved</h3><p>Names colliding with reserved words like <code>anthropic</code>, <code>claude</code>, or <code>com1</code>.</p></div>
+  <div class="card"><h3>W008 · typos</h3><p>Frontmatter keys that look like typos — <code>desription</code> instead of <code>description</code>.</p></div>
+  <div class="card"><h3>W002 · triggers</h3><p>Descriptions missing a negative trigger, so skills over-fire in the wrong context.</p></div>
+  <div class="card"><h3>W004 · budget</h3><p>Bodies over 200 lines that should be split into progressive disclosure.</p></div>
+  <div class="card"><h3>W023 · spoofing</h3><p>Unicode bidi and zero-width characters hiding in frontmatter.</p></div>
+</div>
+
+<h2>By the numbers</h2>
+<div class="stats">
+  <div class="stat"><b>34</b><span>rules</span></div>
+  <div class="stat"><b>324</b><span>tests</span></div>
+  <div class="stat"><b>100%</b><span>line + branch coverage</span></div>
+  <div class="stat"><b>1</b><span>runtime dependency (PyYAML)</span></div>
+  <div class="stat"><b>15</b><span>reference skills</span></div>
+</div>
+
+<h2>Wire it into CI</h2>
+<pre><code>      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git@v1.4.0"
+      - run: skillmd-lint --strict skills/</code></pre>
+<p>Or use the <a href="https://github.com/Mine-FNL/skillmd-lint-action">composite GitHub Action</a>,
+or the <a href="https://github.com/Mine-FNL/skillmd-lint#pre-commit">pre-commit hook</a>.
+The <a href="https://github.com/Mine-FNL/skillmd-lint/tree/main/examples">examples/ gallery</a>
+ships 15 reference skills that pass <code>--strict --schema</code> with zero findings.</p>
+
+<footer>
+  <p>MIT licensed · built and maintained by <a href="https://github.com/Mine-FNL">Mine-FNL</a> ·
+     spec at <a href="https://agentskills.io">agentskills.io</a></p>
+  <p><a href="https://github.com/Mine-FNL/skillmd-lint">⭐ Star skillmd-lint on GitHub</a></p>
+</footer>
+
+</div>
+<script>
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var text = document.getElementById('install-cmd').innerText.trim();
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
+    } else {
+      var r = document.createRange();
+      r.selectNode(document.getElementById('install-cmd'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(r);
+      btn.textContent = 'Selected — press ⌘/Ctrl+C';
+    }
+  });
+</script>
+</body>
+</html>

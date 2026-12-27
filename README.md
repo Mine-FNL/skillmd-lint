@@ -8,56 +8,104 @@ CI-friendly. Offline. No API key. Schema-validated.
 [![CI](https://github.com/Mine-FNL/skillmd-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Mine-FNL/skillmd-lint/actions)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![v1.2](https://img.shields.io/badge/version-1.2.0-blueviolet.svg)](CHANGELOG.md)
-[![Coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)](#)
+[![v1.4.0](https://img.shields.io/badge/version-1.4.0-blueviolet.svg)](CHANGELOG.md)
+[![Coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)](.github/workflows/ci.yml)
 [![Schema](https://img.shields.io/badge/json--schema-2020--12-blue)](skillmd_frontmatter.schema.json)
+
+⭐ **[Star this repo](https://github.com/Mine-FNL/skillmd-lint)** if it saves you time — it is how other SKILL.md authors find it.
 
 </div>
 
 ---
 
-## Why
+## Demo
 
-`SKILL.md` is the open standard for modular AI expertise. A skill is a folder
-with `SKILL.md` at the root, plus optional `scripts/`, `references/`, `assets/`,
-`examples/`. The format is open at [agentskills.io](https://agentskills.io) and
-adopted across Claude Code, the Claude API, ChatGPT, OpenAI Codex, and the
-broader agent ecosystem.
+Real output on a deliberately broken skill — no edits, no cherry-picking:
 
-But the spec is easy to get wrong:
+```bash
+mkdir -p /tmp/demo-skill && cat > /tmp/demo-skill/SKILL.md <<'EOF'
+---
+name: My Skill!
+desription: Helps with stuff.
+tags: [Linting, linting]
+version: 1.0
+---
 
-- Name collisions with reserved words (`anthropic`, `claude`, `com1`, …)
-- Frontmatter key typos (`desription` instead of `description`)
-- Description missing the trigger phrases the agent uses to decide whether to
-  load the skill
-- Body too short or too long for the model's context budget
-- XML tags in the name (forbidden by the spec)
-- Description without "do not use when…" — the spec calls for negative triggers
-  so skills don't over-fire
-- `skill_type` typos or `version` strings that aren't valid semver
+## When to use
 
-`skillmd-lint` checks every one of these — plus a published
-[JSON Schema](skillmd_frontmatter.schema.json) — and exits non-zero when
-something is wrong, so you can wire it into pre-commit or CI in 30 seconds.
+Use it.
+EOF
 
-**22 rules** (10 errors + 13 warnings, 1 of which only fires in folder mode),
-**139 tests** at **100% line + branch coverage**, and **zero runtime
-dependencies** beyond PyYAML.
+skillmd-lint /tmp/demo-skill
+```
+
+```text
+/tmp/demo-skill/SKILL.md
+  ✗ error    : name 'My Skill!' must be lowercase kebab-case (letters, digits, single hyphens; no leading/trailing/double hyphens; no underscores or uppercase letters)  [E004]
+  ✗ error    : `description` is missing or empty  [E007]
+  ⚠ warning  : body has 3 lines; spec recommends at least 20  [W003]
+  ⚠ warning  : body has no concrete examples; skills with examples are significantly more reliable in practice  [W006]
+  ⚠ warning  : frontmatter key 'desription' looks like a typo; did you mean 'description'?  [W008]
+  ⚠ warning  : `version` '1.0' is not valid semver (expected e.g. '1.0.0' or '1.0.0-rc.1')  [W010]
+  ⚠ warning  : no '## Pitfalls to avoid' (or equivalent) section; documenting common mistakes sharply improves skill reliability  [W012]
+  ⚠ warning  : tag 'Linting' must be lowercase kebab-case (letters, digits, single hyphens; no underscores, spaces, or uppercase)  [W013]
+  ✗ error    : `version` must be a string with quotes around it (got float: 1.0)  [E011]
+
+✗ 3 error(s), 6 warning(s)
+```
+
+Exit code **1**. A clean skill exits **0**:
+
+```bash
+skillmd-lint --strict --schema examples/api-pagination/
+```
+
+```text
+  ✓ examples/api-pagination/SKILL.md: ok
+
+✓ all 1 file(s) passed
+```
 
 ## Install
 
-```bash
-pip install skillmd-lint
-```
-
-Or with `uv` / `pipx`:
+`skillmd-lint` is **not on PyPI yet** — install it straight from GitHub.
+Every command below is verified to work:
 
 ```bash
-uv tool install skillmd-lint
-pipx install skillmd-lint
+# Recommended: isolated CLI install
+pipx install git+https://github.com/Mine-FNL/skillmd-lint.git
+
+# uv
+uv tool install git+https://github.com/Mine-FNL/skillmd-lint.git
+
+# pip (inside a virtualenv)
+pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git"
 ```
 
-Or via the GitHub Action (see [CI integration](#ci-integration)).
+Pin a release:
+
+```bash
+pipx install git+https://github.com/Mine-FNL/skillmd-lint.git@v1.4.0
+```
+
+With the optional LSP server (`skillmd-lsp`, editor diagnostics):
+
+```bash
+pipx install "skillmd-lint[lsp] @ git+https://github.com/Mine-FNL/skillmd-lint.git"
+```
+
+From a clone, for development:
+
+```bash
+git clone https://github.com/Mine-FNL/skillmd-lint.git
+cd skillmd-lint
+python -m pip install -e ".[dev]"
+```
+
+> **Why no `pip install skillmd-lint`?** The PyPI project does not exist yet.
+> A [trusted-publishing workflow](.github/workflows/publish.yml) is wired up and
+> will publish on the next tagged release; until then the git URLs above are the
+> supported install path.
 
 ## Use
 
@@ -81,23 +129,39 @@ skillmd-lint --schema path/to/skill/
 skillmd-lint --list-rules
 ```
 
-Example output:
-
-```text
-path/to/skill/SKILL.md
-  ✗ error   : name 'My Skill!' contains uppercase characters; spec requires lowercase kebab-case
-  ⚠ warning : description missing 'use when' or equivalent trigger phrase
-  ✓ ok      : frontmatter is well-formed YAML
-  ⚠ warning : body length 320 lines exceeds recommended 200; consider progressive disclosure
-
-✗ 1 error, 2 warnings
-```
-
 Exit code: **0** when all rules pass (warnings allowed); **1** on any error.
+
+## Why
+
+`SKILL.md` is the open standard for modular AI expertise. A skill is a folder
+with `SKILL.md` at the root, plus optional `scripts/`, `references/`, `assets/`,
+`examples/`. The format is open at [agentskills.io](https://agentskills.io) and
+adopted across Claude Code, the Claude API, ChatGPT, OpenAI Codex, and the
+broader agent ecosystem.
+
+But the spec is easy to get wrong:
+
+- Name collisions with reserved words (`anthropic`, `claude`, `com1`, …)
+- Frontmatter key typos (`desription` instead of `description`)
+- Description missing the trigger phrases the agent uses to decide whether to
+  load the skill
+- Body too short or too long for the model's context budget
+- XML tags in the name (forbidden by the spec)
+- Description without "do not use when…" — the spec calls for negative triggers
+  so skills don't over-fire
+- `skill_type` typos or `version` strings that aren't valid semver
+- Unicode bidi / zero-width characters hiding in frontmatter (spoofing risk)
+
+`skillmd-lint` checks every one of these — plus a published
+[JSON Schema](skillmd_frontmatter.schema.json) — and exits non-zero when
+something is wrong, so you can wire it into pre-commit or CI in 30 seconds.
+
+**34 rules** (11 errors + 23 warnings), **324 tests** at **100% line + branch
+coverage**, and **zero runtime dependencies** beyond PyYAML.
 
 ## Skill gallery
 
-The `examples/` directory ships a curated gallery of 10 reference
+The `examples/` directory ships a curated gallery of **15** reference
 `SKILL.md` files that all pass `skillmd-lint --strict --schema` with
 **zero findings**. Use them as starting points when authoring your own
 skill, or as a regression suite — [`examples/run_lint.sh`](examples/run_lint.sh)
@@ -118,31 +182,42 @@ and a `hybrid` meta-skill (skillmd-authoring).
 | `E001`  | `SKILL.md` file not found at folder root      |
 | `E002`  | frontmatter is missing or not valid YAML      |
 | `E003`  | `name` missing or empty                        |
-| `E004`  | `name` contains uppercase / underscores / XML |
+| `E004`  | `name` not lowercase kebab-case               |
 | `E005`  | `name` collides with a reserved word           |
 | `E006`  | `name` exceeds 64 characters                   |
 | `E007`  | `description` missing or empty                 |
 | `E008`  | `description` exceeds 1024 characters          |
 | `E009`  | `description` contains XML tags                |
-| `E010`  | `tags` list contains duplicates (v1.1)         |
+| `E010`  | `tags` list contains duplicates                |
+| `E011`  | `version` is not a string                      |
 
-### Warnings (don't block)
+### Warnings (don't block unless `--strict`)
 
 | Code    | Rule                                                       |
 |---------|------------------------------------------------------------|
-| `W001`  | description missing a positive trigger phrase              |
-| `W002`  | description missing a negative trigger ("do not use when…") |
+| `W001`  | description missing positive trigger phrase                |
+| `W002`  | description missing negative trigger                       |
 | `W003`  | body has fewer than 20 lines                               |
-| `W004`  | body exceeds 200 lines — consider progressive disclosure  |
-| `W005`  | no `## When to use` or similar section                     |
-| `W006`  | no concrete examples in body                              |
-| `W007`  | skills/ subfolder present but no `SKILL.md` inside         |
-| `W008`  | frontmatter key looks like a typo (v1.1)                   |
-| `W009`  | `skill_type` is not a recognised value (v1.1)              |
-| `W010`  | `version` is not valid semver (v1.1)                       |
-| `W011`  | `token_budget` is not a positive integer (v1.1)            |
-| `W012`  | no `## Pitfalls to avoid` section in body (v1.1)           |
-| `W013`  | tag is not lowercase kebab-case (v1.1)                     |
+| `W004`  | body exceeds 200 lines                                     |
+| `W005`  | no `## When to use` section in body                        |
+| `W006`  | no concrete examples in body                               |
+| `W007`  | `skills/` subfolder has no `SKILL.md`                      |
+| `W008`  | frontmatter key looks like a typo                          |
+| `W009`  | `skill_type` is not a recognised value                     |
+| `W010`  | `version` is not valid semver                              |
+| `W011`  | `token_budget` is not a positive integer                   |
+| `W012`  | no `## Pitfalls to avoid` section in body                  |
+| `W013`  | tag is not lowercase kebab-case                            |
+| `W014`  | frontmatter uses tab indentation                           |
+| `W015`  | description contains placeholder text                      |
+| `W016`  | body contains raw HTML tags                                |
+| `W017`  | `name` has leading or trailing hyphen                      |
+| `W018`  | description starts with redundant prefix                   |
+| `W019`  | `tags` count is outside the 1-10 range                     |
+| `W020`  | `version_notes` doesn't reference current version          |
+| `W021`  | `base_skill` references unknown skill                      |
+| `W022`  | `## Examples` lacks concrete input/output                  |
+| `W023`  | frontmatter contains Unicode bidi or zero-width characters (spoofing risk) |
 
 All rules and their rationale are documented in [`RULES.md`](RULES.md).
 The full machine-readable rule table is available via `skillmd-lint --list-rules`.
@@ -169,7 +244,7 @@ skillmd-lint --schema path/to/skill/
 ```
 
 Schema findings are reported with codes `S001`..`S999` so they don't collide
-with rule codes (`E001`..`E010`, `W001`..`W013`).
+with rule codes (`E001`..`E011`, `W001`..`W023`).
 
 ## CI integration
 
@@ -195,7 +270,7 @@ Or, equivalently, with the Python CLI:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install skillmd-lint==1.2.0
+      - run: pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git@v1.4.0"
       - run: skillmd-lint --strict skills/
 ```
 
@@ -206,7 +281,9 @@ Or, equivalently, with the Python CLI:
 ```yaml
 repos:
   - repo: https://github.com/Mine-FNL/skillmd-lint
-    rev: v1.2.0
+    # Tags up to v1.4.0 ship a hook that pins a PyPI dependency that does not
+    # exist yet, so point at `main` (or a SHA from main) until the next tag.
+    rev: main
     hooks:
       - id: skillmd-lint
         args: ["--strict"]
@@ -244,15 +321,14 @@ violations = validate_frontmatter({"name": "my-skill"})
 
 ## Cross-platform
 
-Pure-Python (only depends on `PyYAML`). Verified on:
+Pure-Python (only depends on `PyYAML`). `skillmd-lint` handles CRLF, LF, and CR
+line endings transparently and strips a leading BOM if present. See
+`tests/test_cross_platform.py` for the full test matrix.
 
-- Linux (Ubuntu 22.04, GitHub Actions)
-- macOS (Apple Silicon, M-series)
-- Windows (Windows Server 2022, GitHub Actions)
+Verified on:
 
-`skillmd-lint` handles CRLF, LF, CR line endings transparently and strips a
-leading BOM if present. See `tests/test_cross_platform.py` for the full
-test matrix.
+- Linux (Ubuntu, GitHub Actions) across Python 3.10, 3.11, 3.12, 3.13
+- macOS (Apple Silicon, Python 3.14)
 
 ## Related
 
@@ -280,5 +356,5 @@ versions.
 ## Maintainers
 
 Built and maintained by [Mine-FNL](https://github.com/Mine-FNL). If
-this project is useful to you, consider starring the repo or
-contributing a rule — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+this project is useful to you, ⭐ [star the repo](https://github.com/Mine-FNL/skillmd-lint)
+or contribute a rule — see [`CONTRIBUTING.md`](CONTRIBUTING.md).

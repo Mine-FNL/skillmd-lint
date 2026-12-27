@@ -220,6 +220,17 @@ class TestFormatHuman:
         out = _format_human([r], strict=True)
         assert "error" in out
 
+    def test_strict_summary_counts_each_finding_once(self):
+        """Regression: the strict summary must not double-count promoted warnings."""
+        r = lint_text(
+            "---\nname: my-skill\ndescription: Use when X. Don't use for Y.\n---\n# body\n"
+            + "line\n" * 25
+        )
+        out = _format_human([r], strict=True)
+        printed = sum(1 for line in out.splitlines() if line.startswith("  ✗ error"))
+        assert printed > 0
+        assert out.strip().splitlines()[-1] == f"✗ {printed} error(s), 0 warning(s)"
+
 
 class TestFormatGithub:
     def test_emits_annotations(self):

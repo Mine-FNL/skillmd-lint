@@ -8,4 +8,6 @@
   files: '(^|/)SKILL\.md$'
   args: ["--strict"]
   minimum_pre_commit_version: "3.0.0"
-  additional_dependencies: ["skillmd-lint==1.1.0"]
+  # No `additional_dependencies`: pre-commit installs this repo itself
+  # (language: python) and the `skillmd-lint` console script comes from it.
+  # A PyPI pin here breaks the hook until the project is published.

@@ -17,7 +17,7 @@ tags:
   - otel
   - microservices
 version: 1.0.0
-version_notes: Initial reference covering trace IDs, span trees, and log correlation.
+version_notes: 1.0.0 — Initial reference covering trace IDs, span trees, and log correlation.
 token_budget: 1600
 ---
 

@@ -18,7 +18,7 @@ tags:
   - json
   - sdk
 version: 1.0.0
-version_notes: Gallery API-design skill. Locks a four-field error envelope and enumerates what goes in each slot.
+version_notes: 1.0.0 — Gallery API-design skill. Locks a four-field error envelope and enumerates what goes in each slot.
 token_budget: 1300
 ---
 

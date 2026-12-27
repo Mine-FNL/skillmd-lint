@@ -17,7 +17,7 @@ tags:
   - changelog
   - semver
 version: 1.0.0
-version_notes: Gallery release workflow. Twelve-step checklist with explicit gates.
+version_notes: 1.0.0 — Gallery release workflow. Twelve-step checklist with explicit gates.
 token_budget: 1700
 ---
 

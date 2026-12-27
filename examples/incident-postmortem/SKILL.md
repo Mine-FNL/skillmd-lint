@@ -18,7 +18,7 @@ tags:
   - review
   - retrospective
 version: 1.0.0
-version_notes: Gallery ops skill. Blameless template with a 5-phase structure that resists hindsight bias.
+version_notes: 1.0.0 — Gallery ops skill. Blameless template with a 5-phase structure that resists hindsight bias.
 token_budget: 1500
 ---
 
