@@ -119,7 +119,9 @@ def test_cli_version():
     r = _run("--version")
     assert r.returncode == 0
     assert "skillmd-lint" in r.stdout
-    assert "1.4.0" in r.stdout
+    from skillmd_lint import __version__
+
+    assert __version__ in r.stdout
 
 
 def test_cli_quiet(tmp_path: Path):

@@ -3,7 +3,7 @@
 All notable changes to `skillmd-lint` are recorded here. Dates are
 ISO-8601 (YYYY-MM-DD).
 
-## [Unreleased]
+## [1.5.0] — 2026-12-27
 
 ### Fixed
 

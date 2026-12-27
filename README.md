@@ -8,7 +8,7 @@ CI-friendly. Offline. No API key. Schema-validated.
 [![CI](https://github.com/Mine-FNL/skillmd-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Mine-FNL/skillmd-lint/actions)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![v1.4.0](https://img.shields.io/badge/version-1.4.0-blueviolet.svg)](CHANGELOG.md)
+[![v1.5.0](https://img.shields.io/badge/version-1.5.0-blueviolet.svg)](CHANGELOG.md)
 [![Coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)](.github/workflows/ci.yml)
 [![Schema](https://img.shields.io/badge/json--schema-2020--12-blue)](skillmd_frontmatter.schema.json)
 
@@ -85,7 +85,7 @@ pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git"
 Pin a release:
 
 ```bash
-pipx install git+https://github.com/Mine-FNL/skillmd-lint.git@v1.4.0
+pipx install git+https://github.com/Mine-FNL/skillmd-lint.git@v1.5.0
 ```
 
 With the optional LSP server (`skillmd-lsp`, editor diagnostics):
@@ -270,7 +270,7 @@ Or, equivalently, with the Python CLI:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git@v1.4.0"
+      - run: pip install "skillmd-lint @ git+https://github.com/Mine-FNL/skillmd-lint.git@v1.5.0"
       - run: skillmd-lint --strict skills/
 ```
 
