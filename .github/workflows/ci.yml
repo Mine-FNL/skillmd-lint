@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Self-hosted macOS runner: setup-python writes the toolcache under
+# $AGENT_TOOLSDIRECTORY (defaults to a read-only /Users/runner path here).
+env:
+  AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+
 # Cancel in-progress runs for the same branch on new pushes.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
