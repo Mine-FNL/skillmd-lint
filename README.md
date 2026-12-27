@@ -327,8 +327,8 @@ line endings transparently and strips a leading BOM if present. See
 
 Verified on:
 
-- Linux (Ubuntu, GitHub Actions) across Python 3.10, 3.11, 3.12, 3.13
-- macOS (Apple Silicon, Python 3.14)
+- macOS (Apple Silicon), Python 3.14 — CI runs on a self-hosted runner on the maintainer's Mac
+- Linux (Ubuntu) across Python 3.10–3.13 — verified on the earlier GitHub-hosted CI runs
 
 ## Related
 
