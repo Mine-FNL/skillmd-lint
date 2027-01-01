@@ -88,6 +88,12 @@ Pin a release:
 pipx install git+https://github.com/Mine-FNL/skillmd-lint.git@v1.5.0
 ```
 
+Or install the published wheel from the v1.5.0 GitHub Release:
+
+```bash
+pip install https://github.com/Mine-FNL/skillmd-lint/releases/download/v1.5.0/skillmd_lint-1.5.0-py3-none-any.whl
+```
+
 With the optional LSP server (`skillmd-lsp`, editor diagnostics):
 
 ```bash
