@@ -359,3 +359,17 @@ versions.
 Built and maintained by [Mine-FNL](https://github.com/Mine-FNL). If
 this project is useful to you, ⭐ [star the repo](https://github.com/Mine-FNL/skillmd-lint)
 or contribute a rule — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## More from Mine-FNL
+
+Other public, MIT-licensed projects from [Mine-FNL](https://github.com/Mine-FNL):
+
+- **[skillmd-lint-action](https://github.com/Mine-FNL/skillmd-lint-action)** — the official GitHub Action for skillmd-lint: lints every `SKILL.md` in CI before it reaches `main`.
+- **[skillmd-lint-vscode](https://github.com/Mine-FNL/skillmd-lint-vscode)** — VS Code extension that runs the real skillmd-lint CLI as you type, with findings in the Problems panel and a live status-bar tally.
+- **[LLM-Skill-Factory-Tool](https://github.com/Mine-FNL/LLM-Skill-Factory-Tool)** — author, evaluate and run `SKILL.md` files end-to-end: Streamlit UI + CLI, with an offline eval harness that measures base model vs. base + skill.
+- **[ticklab](https://github.com/Mine-FNL/ticklab)** — backtest and risk-analyse Uniswap V3 concentrated-liquidity LP strategies against real market data; no API keys, no signup.
+- **[qstocks-filing-tool](https://github.com/Mine-FNL/qstocks-filing-tool)** — jurisdiction-agnostic PDF → lossless filing JSON with math-identity gates and stable SHA-256 text fingerprints.
+- **[firm-bot](https://github.com/Mine-FNL/firm-bot)** — multi-tenant, local-first RAG chatbot for professional services firms: every factual claim must carry a `[file:page]` citation. Runs on Ollama.
+- **[staylocal](https://github.com/Mine-FNL/staylocal)** — open-book extraction benchmark: 140 rows across seven subsets and four difficulty levels, with a dependency-free scorer.
+- **[clinchflow-launchpad](https://github.com/Mine-FNL/clinchflow-launchpad)** — BD AI: multi-tenant outreach + onboarding for SaaS teams — cold-email sequences that pause on reply, bounce or unsubscribe. Next.js 16 + Supabase + Resend.
+- **[scoop-bucket](https://github.com/Mine-FNL/scoop-bucket)** — Scoop bucket for Mine-FNL tools: `scoop bucket add Mine-FNL https://github.com/Mine-FNL/scoop-bucket` installs skillmd-lint on Windows.
