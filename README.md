@@ -11,6 +11,7 @@ CI-friendly. Offline. No API key. Schema-validated.
 [![v1.5.0](https://img.shields.io/badge/version-1.5.0-blueviolet.svg)](CHANGELOG.md)
 [![Coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)](.github/workflows/ci.yml)
 [![Schema](https://img.shields.io/badge/json--schema-2020--12-blue)](skillmd_frontmatter.schema.json)
+[![Docs](https://img.shields.io/badge/docs-site-blue)](https://mine-fnl.github.io/skillmd-lint/)
 
 ⭐ **[Star this repo](https://github.com/Mine-FNL/skillmd-lint)** if it saves you time — it is how other SKILL.md authors find it.
 
